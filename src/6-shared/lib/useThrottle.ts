@@ -17,12 +17,11 @@ export const useThrottle = <T>(value: T, ms: number): T => {
 
         metaInfoRef.current.isActive = true;
 
-        const timeoutId = setTimeout(() => {
+        // eslint-disable-next-line @eslint-react/web-api-no-leaked-timeout
+        setTimeout(() => {
             setThrottledValue(metaInfoRef.current.actualValue);
             metaInfoRef.current.isActive = false;
         }, ms);
-
-        return () => clearTimeout(timeoutId);
     }, [ms, value]);
 
     return throttledValue;

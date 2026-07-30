@@ -5,8 +5,6 @@ import { Header } from '3-widgets/Header';
 import { withProviders } from './providers';
 
 export const App = withProviders(() => {
-    console.log('hello');
-
     return (
         <>
             <Box

@@ -15,7 +15,6 @@ export default defineConfig(({ mode }) => {
         build: {
             outDir: 'build',
             target: 'es2022',
-
             sourcemap: true,
 
             rolldownOptions: {

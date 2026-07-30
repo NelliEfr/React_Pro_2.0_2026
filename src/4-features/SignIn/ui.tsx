@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Button, Container, TextField, Typography } from '@mui/material';
+
 import type { FC } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 
@@ -7,6 +8,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
 import { useAuthContext } from '6-shared/lib/authContext';
 import { parseErrorWithZod } from '6-shared/lib/common';
+import { useThrottle } from '6-shared/lib/useThrottle';
 import { useSignInApi } from './api';
 import type { SignInFormValues } from './model';
 import { signInSchema } from './model';
@@ -25,7 +27,13 @@ export const SignIn: FC = () => {
         formState: { errors, isValid, isSubmitted },
         control,
         handleSubmit,
+        watch,
     } = form;
+
+    // eslint-disable-next-line react-hooks/incompatible-library
+    const email = watch('email');
+
+    const throttledEmail = useThrottle(email, 1e3);
 
     const { mutateAsync, isPending } = useSignInApi();
 
@@ -74,10 +82,11 @@ export const SignIn: FC = () => {
                                 error={!!errors.email}
                                 helperText={errors.email?.message}
                                 label="Email"
-                                sx={{ mb: 2 }}
+                                sx={{ mb: 1 }}
                             />
                         )}
                     />
+                    <Box sx={{ mb: 2 }}>ThrottledEmail: {throttledEmail}</Box>
                     <Controller
                         control={control}
                         name="password"
