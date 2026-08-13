@@ -1,0 +1,26 @@
+version: "3.8"
+
+
+services:
+  reactDev:
+    image: my-react:0.0.1
+    container_name: reactDev
+    ports:
+      - "4000:80"
+    environment:
+      - VITE_APP_API_URL=https://dev.ru
+  reactTest:
+    image: my-react:0.0.1
+    container_name: reactTest
+    ports:
+      - "4001:80"
+    environment:
+      - VITE_APP_API_URL=https://test.ru
+
+  reactProd:
+    image: my-react:0.0.1
+    container_name: reactProd
+    ports:
+      - "4002:80"
+    environment:
+      - VITE_APP_API_URL=https://prod.ru
